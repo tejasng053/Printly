@@ -247,7 +247,7 @@ export const fetchOrders = async (userId?: string, userEmail?: string): Promise<
 };
 
 export const fetchAdminOrders = async (_adminId?: string): Promise<Order[]> => {
-    const { data, error } = await supabaseAdmin
+    const { data, error } = await supabase
         .from('Order')
         .select('*, user:User(name, email, avatar)')
         .eq('isDeleted', false)
@@ -262,7 +262,7 @@ export const fetchAdminOrders = async (_adminId?: string): Promise<Order[]> => {
 };
 
 export const fetchAllOrdersForAnalytics = async (): Promise<Order[]> => {
-    const { data, error } = await supabaseAdmin
+    const { data, error } = await supabase
         .from('Order')
         .select('*, user:User(name, email, avatar)')
         .order('createdAt', { ascending: false });

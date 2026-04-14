@@ -128,7 +128,11 @@ export const useCartStore = create<CartState>()(
         {
             name: 'printly-cart-storage',
             storage: createJSONStorage(() => localStorage),
-            partialize: (state) => ({ cart: state.cart }), // Don't persist isCartOpen
+            partialize: (state) => ({ 
+                // Don't persist 'print' items because File objects cannot be serialized to JSON.
+                // This prevents the "missing files" error when the page is refreshed.
+                cart: state.cart.filter(item => item.type !== 'print')
+            }),
         }
     )
 );
